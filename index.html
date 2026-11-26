@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Home IoT System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+        }
+
+        header {
+            background: #123456;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        nav {
+            background: #1e293b;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px #ccc;
+        }
+
+        .status {
+            font-weight: bold;
+            color: red;
+        }
+
+        .safe {
+            font-weight: bold;
+            color: green;
+        }
+
+        .value {
+            font-size: 25px;
+            color: #0284c7;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #123456;
+        }
+
+        footer {
+            background: #123456;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>SMART HOME IoT SYSTEM</h1>
+        <p>Smart Home Monitoring and Control Dashboard</p>
+    </header>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#devices">Devices</a>
+        <a href="#sensors">Sensors</a>
+        <a href="#security">Security</a>
+    </nav>
+
+    <div class="container">
+
+        <h2 id="dashboard">Dashboard Overview</h2>
+
+        <h2 id="devices">Home Devices</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Living Room Light</h3>
+                <p id="lightStatus" class="status">OFF</p>
+                <button onclick="toggleLight()">Turn ON/OFF</button>
+            </div>
+
+            <div class="card">
+                <h3>Bedroom Light</h3>
+                <p id="bedroomStatus" class="status">OFF</p>
+                <button onclick="toggleBedroom()">Turn ON/OFF</button>
+            </div>
+
+            <div class="card">
+                <h3>Fan</h3>
+                <p id="fanStatus" class="status">OFF</p>
+                <button onclick="toggleFan()">Turn ON/OFF</button>
+            </div>
+
+            <div class="card" id="security">
+                <h3>Security System</h3>
+                <p id="securityStatus" class="safe">SAFE</p>
+                <button onclick="toggleSecurity()">Activate Alarm</button>
+            </div>
+
+        </div>
+
+        <h2 id="sensors">Sensor Monitoring</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Temperature</h3>
+                <p class="value">25°C</p>
+            </div>
+
+            <div class="card">
+                <h3>Humidity</h3>
+                <p class="value">60%</p>
+            </div>
+
+            <div class="card">
+                <h3>Motion Detection</h3>
+                <p class="safe">No Movement</p>
+            </div>
+
+            <div class="card">
+                <h3>Light Intensity</h3>
+                <p class="value">75%</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Smart Home IoT System © 2026</p>
+    </footer>
+
+    <script>
+
+        let light = false;
+        let bedroom = false;
+        let fan = false;
+        let security = false;
+
+        function toggleLight() {
+            light = !light;
+
+            document.getElementById("lightStatus").innerHTML =
+                light ? "ON" : "OFF";
+
+            document.getElementById("lightStatus").className =
+                light ? "safe" : "status";
+        }
+
+        function toggleBedroom() {
+            bedroom = !bedroom;
+
+            document.getElementById("bedroomStatus").innerHTML =
+                bedroom ? "ON" : "OFF";
+
+            document.getElementById("bedroomStatus").className =
+                bedroom ? "safe" : "status";
+        }
+
+        function toggleFan() {
+            fan = !fan;
+
+            document.getElementById("fanStatus").innerHTML =
+                fan ? "ON" : "OFF";
+
+            document.getElementById("fanStatus").className =
+                fan ? "safe" : "status";
+        }
+
+        function toggleSecurity() {
+            security = !security;
+
+            document.getElementById("securityStatus").innerHTML =
+                security ? "ALARM ACTIVE" : "SAFE";
+
+            document.getElementById("securityStatus").className =
+                security ? "status" : "safe";
+        }
+
+    </script>
+
+</body>
+
+</html>
